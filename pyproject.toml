@@ -1,0 +1,20 @@
+[project]
+name = "pdf-splitter"
+version = "0.1.0"
+description = "Split a PDF into parts, each under a maximum size in MB."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "pypdf>=4.0.0",
+]
+
+[project.scripts]
+pdfsplit = "split_pdf:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+include = ["split_pdf.py"]
